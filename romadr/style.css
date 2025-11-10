@@ -1,0 +1,153 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    max-width: 800px;
+}
+
+.photo-frame {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: 1000;
+    transition: all 0.8s ease-in-out;
+    opacity: 0;
+}
+
+.photo-frame.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+.birthday-photo {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border: 15px solid #ffd700;
+    border-radius: 20px;
+    box-shadow: 
+        0 0 50px rgba(255, 215, 0, 0.8),
+        0 0 100px rgba(255, 215, 0, 0.6),
+        inset 0 0 50px rgba(255, 255, 255, 0.3);
+    background: white;
+    padding: 10px;
+}
+
+.congratulations {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    color: #333;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.message p {
+    font-size: 1.3em;
+    margin: 15px 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+.balloons {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.balloon {
+    width: 50px;
+    height: 60px;
+    background: #ff6b6b;
+    border-radius: 50%;
+    position: relative;
+    animation: float 3s ease-in-out infinite;
+}
+
+.balloon:nth-child(2) {
+    background: #4ecdc4;
+    animation-delay: 0.5s;
+}
+
+.balloon:nth-child(3) {
+    background: #45b7d1;
+    animation-delay: 1s;
+}
+
+.balloon:nth-child(4) {
+    background: #96ceb4;
+    animation-delay: 1.5s;
+}
+
+.balloon:nth-child(5) {
+    background: #feca57;
+    animation-delay: 2s;
+}
+
+.balloon:before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 30px;
+    background: #333;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .birthday-photo {
+        width: 250px;
+        height: 350px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .message p {
+        font-size: 1.1em;
+    }
+    
+    .congratulations {
+        padding: 30px 20px;
+    }
+}
